@@ -111,6 +111,18 @@ class InstallerTests(unittest.TestCase):
                 self.assertEqual((self.target.skills / name / relative).read_bytes(), data)
         self.assertFalse((self.root / "ai-dev-docs").exists())
 
+    def test_eight_skill_update_adds_bug_skills(self):
+        """A registered eight-skill bundle gains both complete bug-handling resources."""
+        old = {name: self.payload[name] for name in cli.PRE_BUG_SKILLS}
+        with patch.object(cli, "SKILLS", cli.PRE_BUG_SKILLS):
+            self.install(old)
+        self.install(update=True)
+        self.assertEqual(set(cli.read_record(self.target)["skills"]), set(cli.SKILLS))
+        for name, files in self.payload.items():
+            for relative, data in files.items():
+                self.assertEqual((self.target.skills / name / relative).read_bytes(), data)
+        self.assertFalse((self.root / "ai-dev-docs").exists())
+
     def test_six_skill_upgrade_preserves_review_conflicts(self):
         """A conflict in either new skill blocks all publication."""
         old = {name: self.payload[name] for name in cli.PRE_REVIEW_SKILLS}

@@ -10,7 +10,7 @@ class UiUxLinkageTests(unittest.TestCase):
         self.payload = load_payload()
 
     def test_linkage_does_not_add_a_bundled_skill(self):
-        self.assertEqual(len(SKILLS), 8)
+        self.assertEqual(len(SKILLS), 10)
         self.assertEqual(set(self.payload), set(SKILLS))
         self.assertNotIn("ui-ux-pro-max", self.payload)
 
